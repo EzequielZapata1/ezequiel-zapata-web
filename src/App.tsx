@@ -90,35 +90,18 @@ function IntroLoader() {
   return (
     <div className="intro-loader" role="status" aria-label="Cargando Zetta Obras">
       <span className="intro-loader__name">ZETTA OBRAS</span>
-      <svg className="intro-loader__bricks" viewBox="0 0 240 180" aria-hidden="true">
-        <path className="intro-loader__ground" d="M18 164h204" />
-        <g className="intro-loader__frame">
-          <path className="intro-loader__beam" d="M30 158V67h180v91M21 68 120 18l99 50M30 67h180M120 18v19" />
-          <path className="intro-loader__beam intro-loader__beam--detail" d="m40 63 80-40 80 40M75 67v9m90-9v9M34 157h172" />
-        </g>
-        <g className="intro-loader__window">
-          <path d="M151 100h37v17h-37z" />
-          <path d="M169.5 100v17m-18.5-8.5h37" />
-        </g>
-        <g className="intro-loader__stack">
-          <rect className="intro-loader__brick" x="34" y="138" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="73" y="138" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="151" y="138" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="34" y="119" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="73" y="119" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="151" y="119" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="34" y="100" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="73" y="100" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="112" y="100" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="34" y="81" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="73" y="81" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="112" y="81" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="151" y="81" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="34" y="62" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="73" y="62" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="112" y="62" width="37" height="17" rx="2" />
-          <rect className="intro-loader__brick" x="151" y="62" width="37" height="17" rx="2" />
-        </g>
+      <svg className="intro-loader__machine" viewBox="0 0 240 180" aria-hidden="true">
+        <circle className="intro-loader__ring intro-loader__ring--outer" cx="120" cy="90" r="60" />
+        <circle className="intro-loader__ring intro-loader__ring--inner" cx="120" cy="90" r="45" />
+        <path className="intro-loader__bracket" d="M83 44h-17v17M157 44h17v17M83 136H66v-17m91 17h17v-17" />
+        <path className="intro-loader__circuit" d="M52 90h22m92 0h22M120 22v18m0 100v18M67 57l14 14m78 38 14 14m0-66-14 14m-78 38-14 14" />
+        <rect className="intro-loader__core-shell" x="91" y="61" width="58" height="58" rx="12" />
+        <rect className="intro-loader__core" x="103" y="73" width="34" height="34" rx="7" />
+        <path className="intro-loader__core-mark" d="M112 90h16m-8-8v16" />
+        <circle className="intro-loader__node intro-loader__node--one" cx="120" cy="27" r="3" />
+        <circle className="intro-loader__node intro-loader__node--two" cx="177" cy="90" r="3" />
+        <circle className="intro-loader__node intro-loader__node--three" cx="120" cy="153" r="3" />
+        <circle className="intro-loader__node intro-loader__node--four" cx="63" cy="90" r="3" />
       </svg>
     </div>
   );

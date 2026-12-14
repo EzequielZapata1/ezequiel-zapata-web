@@ -782,5 +782,25 @@ section[id] { scroll-margin-top: 86px; }
 .hero::after { content: ''; position: absolute; z-index: 2; right: 5.5%; bottom: 6%; width: clamp(70px, 9vw, 132px); aspect-ratio: 1; border: 1px solid rgba(245,197,24,.72); border-left: 0; border-bottom: 0; pointer-events: none; }
 .section-kicker__number { position: relative; }
 .section-kicker__number::after { content: ''; display: inline-block; width: 6px; height: 6px; margin: 0 0 1px 8px; background: var(--accent); transform: rotate(45deg); }
+.service-card, .portfolio-category, .gallery-item { position: relative; isolation: isolate; border: 1px solid rgba(245, 197, 24, .58); border-radius: 18px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 0 0 1px rgba(0, 0, 0, .12), 0 12px 28px rgba(0, 0, 0, .2); transition: box-shadow .25s ease, border-color .25s ease, transform .25s ease; }
 .service-card { border-top: 3px solid var(--accent); }
-.portfolio-category::after { content: ''; position: absolute; right: 0; bottom: 0; width: 38px; height: 38px; border-right: 3px solid var(--accent); border-bottom: 3px solid var(--accent); pointer-events: none; }
+.service-card::before, .portfolio-category::before, .gallery-item::before { content: ''; position: absolute; z-index: 2; inset: 4px; border: 1px solid rgba(255, 255, 255, .28); border-radius: 13px; box-shadow: inset 0 0 10px rgba(0, 0, 0, .12); pointer-events: none; }
+.service-card::after, .portfolio-category::after, .gallery-item::after { content: ''; position: absolute; z-index: 3; inset: 0; border-radius: inherit; background: linear-gradient(var(--accent), var(--accent)) top 0 left 30px / 42px 3px no-repeat, linear-gradient(var(--accent), var(--accent)) top 30px left 0 / 3px 28px no-repeat, linear-gradient(var(--accent), var(--accent)) top 0 right 30px / 42px 3px no-repeat, linear-gradient(var(--accent), var(--accent)) top 30px right 0 / 3px 28px no-repeat, linear-gradient(var(--accent), var(--accent)) bottom 0 left 30px / 42px 3px no-repeat, linear-gradient(var(--accent), var(--accent)) bottom 30px left 0 / 3px 28px no-repeat, linear-gradient(var(--accent), var(--accent)) bottom 0 right 30px / 42px 3px no-repeat, linear-gradient(var(--accent), var(--accent)) bottom 30px right 0 / 3px 28px no-repeat; filter: drop-shadow(0 0 4px rgba(245, 197, 24, .48)); pointer-events: none; }
+.service-card:hover, .portfolio-category:hover, .gallery-item:hover { border-color: rgba(245, 197, 24, .9); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .42), inset 0 0 0 1px rgba(0, 0, 0, .12), 0 18px 34px rgba(0, 0, 0, .32), 0 0 20px rgba(245, 197, 24, .09); }
+.intro-loader__machine { width: clamp(205px, 31vw, 300px); height: auto; overflow: visible; filter: drop-shadow(0 0 16px rgba(245, 197, 24, .16)); }
+.intro-loader__ring { fill: none; stroke: rgba(245, 197, 24, .42); stroke-width: 1.4; transform-origin: 120px 90px; }
+.intro-loader__ring--outer { stroke-dasharray: 8 9 2 9; animation: machine-rotate 12s linear infinite; }
+.intro-loader__ring--inner { stroke: rgba(255, 255, 255, .42); stroke-dasharray: 2 7; animation: machine-rotate 18s linear infinite reverse; }
+.intro-loader__bracket { fill: none; stroke: #f5c518; stroke-width: 3; stroke-linecap: square; stroke-linejoin: bevel; filter: drop-shadow(0 0 4px rgba(245, 197, 24, .55)); }
+.intro-loader__circuit { fill: none; stroke: rgba(245, 197, 24, .58); stroke-width: 1.4; stroke-linecap: round; }
+.intro-loader__core-shell { fill: #111; stroke: rgba(255, 255, 255, .5); stroke-width: 1.5; }
+.intro-loader__core { fill: #f5c518; transform-box: fill-box; transform-origin: center; animation: machine-pulse 1.5s ease-in-out infinite; }
+.intro-loader__core-mark { fill: none; stroke: #111; stroke-width: 2; stroke-linecap: round; }
+.intro-loader__node { fill: #f5c518; filter: drop-shadow(0 0 5px rgba(245, 197, 24, .8)); transform-box: fill-box; transform-origin: center; animation: machine-node 1.2s ease-in-out infinite alternate; }
+.intro-loader__node--two { animation-delay: .3s; }
+.intro-loader__node--three { animation-delay: .6s; }
+.intro-loader__node--four { animation-delay: .9s; }
+@keyframes machine-rotate { to { transform: rotate(360deg); } }
+@keyframes machine-pulse { 0%, 100% { opacity: .55; transform: scale(.88); } 50% { opacity: 1; transform: scale(1); } }
+@keyframes machine-node { from { opacity: .35; transform: scale(.75); } to { opacity: 1; transform: scale(1.25); } }
+@media (prefers-reduced-motion: reduce) { .intro-loader__ring, .intro-loader__core, .intro-loader__node { animation: none !important; } }
