@@ -248,18 +248,36 @@ function Hero() {
         )}
       </div>
       <div className="hero__shade" aria-hidden="true" />
+      <div className="hero__particles" aria-hidden="true">
+        {dustParticleMotion.slice(0, 18).map(([left, top, driftX, driftY, duration, delay, size], index) => (
+          <span
+            className="hero__particle"
+            key={index}
+            style={{
+              left: `${left}%`,
+              top: `${top}%`,
+              width: `${Math.max(size * 1.75, 2.5)}px`,
+              height: `${Math.max(size * 1.75, 2.5)}px`,
+              "--drift-x": `${driftX}px`,
+              "--drift-y": `${driftY}px`,
+              "--duration": `${duration}s`,
+              "--delay": `${delay}s`,
+              "--twinkle-delay": `${delay / 2}s`,
+            } as CSSProperties}
+          />
+        ))}
+      </div>
 
       <div className="hero__inner page-container">
         <div className="hero__content">
           <p className="hero__eyebrow hero-enter hero-enter--one">
             <span aria-hidden="true" /> CONSTRUCCIÓN · ALBAÑILERÍA · REFACCIONES
           </p>
-          <h1 className="hero__name hero-enter hero-enter--two">
-            <span>ZETTA</span>
-            <span>OBRAS</span>
-          </h1>
+          <div className="hero__brandmark hero-enter hero-enter--two">
+            <img src="/images/zetta-obras-logo.png" alt="Zetta Obras" fetchPriority="high" decoding="async" />
+          </div>
           <div className="hero__statement hero-enter hero-enter--three">
-            <h2 id="hero-title">Construcción y albañilería para cada proyecto.</h2>
+            <h1 id="hero-title">Construcción y albañilería para cada proyecto.</h1>
             <p>Carlos Zapata e hijos, grupo de construcción con más de 15 años de trabajo en el rubro.</p>
             <div className="hero__actions">
               <WhatsAppLink className="button button--accent">
