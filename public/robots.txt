@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ezequiel-zapata-web.vercel.app/sitemap.xml
+Sitemap: https://zetta-obras.vercel.app/sitemap.xml
