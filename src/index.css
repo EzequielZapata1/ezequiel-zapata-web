@@ -358,8 +358,8 @@ section[id] { scroll-margin-top: 86px; }
 .hero__eyebrow { display: flex; align-items: center; gap: 15px; margin: 0 0 31px; color: #eeeeee; font-size: 10px; font-weight: 700; letter-spacing: .23em; line-height: 1.5; }
 .hero__eyebrow > span { flex: none; width: 33px; height: 2px; background: var(--accent); }
 
-.hero__brandmark { position: absolute; z-index: 2; top: 31%; right: 0; width: min(39%, 500px); padding: 8px; border: 1px solid rgba(245, 197, 24, .9); background: #fff; box-shadow: 16px 16px 0 rgba(245, 197, 24, .2), 0 24px 70px rgba(0, 0, 0, .34); }
-.hero__brandmark img { width: 100%; height: auto; aspect-ratio: 2.42; object-fit: contain; }
+.hero__brandmark { position: absolute; z-index: 2; top: 28%; right: -1%; width: min(47%, 610px); aspect-ratio: 2.42; }
+.hero__brandmark img { width: 100%; height: 100%; object-fit: contain; }
 
 .hero__statement { max-width: 620px; margin-top: clamp(72px, 10vh, 118px); }
 .hero__statement h1 { max-width: 585px; margin: 0; font-size: clamp(2.15rem, 3.1vw, 3.15rem); font-weight: 500; letter-spacing: -.055em; line-height: 1.11; }
@@ -538,7 +538,7 @@ section[id] { scroll-margin-top: 86px; }
   .brand__text strong { font-size: 11px; }
   .brand__text small { font-size: 7px; }
   .header-contact { gap: 10px; padding-inline: 11px; font-size: 9px; }
-  .hero__brandmark { right: 2%; width: min(40%, 430px); }
+  .hero__brandmark { right: 0; width: min(45%, 500px); }
   .about__grid { gap: 65px; }
   .about__visual { min-height: 0; }
   .footer__information { gap: 35px; }
@@ -613,7 +613,7 @@ section[id] { scroll-margin-top: 86px; }
   .hero__shade { background: linear-gradient(90deg, rgba(9, 9, 9, .9) 0%, rgba(9, 9, 9, .8) 65%, rgba(9, 9, 9, .48) 100%), linear-gradient(0deg, rgba(0, 0, 0, .55), transparent 45%); }
   .hero__eyebrow { gap: 9px; margin-bottom: 29px; font-size: 8px; letter-spacing: .13em; white-space: nowrap; }
   .hero__eyebrow > span { width: 22px; }
-  .hero__brandmark { position: relative; top: auto; right: auto; width: min(100%, 390px); margin: 0 0 28px auto; padding: 6px; }
+  .hero__brandmark { position: relative; top: auto; right: auto; width: min(100%, 450px); margin: 0 0 28px auto; }
   .hero__statement { margin-top: 0; }
   .hero__statement h1 { max-width: 460px; font-size: clamp(2rem, 7.4vw, 2.8rem); letter-spacing: -.045em; line-height: 1.09; }
   .hero__statement p { margin-top: 15px; font-size: 13px; line-height: 1.65; }
