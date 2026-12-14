@@ -1,46 +1,49 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import {
   ArrowDown,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Building2,
-  DoorOpen,
-  Grid2X2,
   Layers3,
   MapPin,
   Menu,
-  Minus,
   PaintRoller,
-  Plus,
-  Waves,
   X,
   type LucideIcon,
 } from "lucide-react";
 import {
   displayPhone,
+  projectCategories,
   projects,
   services,
   siteMedia,
-  whatsappMessages,
   whatsappUrl,
   type Project,
 } from "./data/site";
 
 const navigation = [
   { label: "Inicio", href: "#inicio" },
-  { label: "Sobre mí", href: "#sobre-mi" },
+  { label: "Quiénes somos", href: "#sobre-mi" },
   { label: "Servicios", href: "#servicios" },
   { label: "Trabajos", href: "#trabajos" },
   { label: "Contacto", href: "#contacto" },
 ];
 
+const dustParticleMotion = [
+  [5, 12, 24, -42, 19, -8, 1.5], [14, 68, -32, -28, 23, -15, 1], [22, 31, 36, 52, 21, -3, 2],
+  [31, 84, -28, 38, 17, -11, 1], [39, 19, 44, -35, 25, -18, 1.5], [47, 58, -39, -48, 22, -6, 1],
+  [55, 9, 30, 56, 18, -13, 2], [63, 76, -46, -31, 24, -2, 1], [71, 39, 38, 42, 20, -17, 1.5],
+  [80, 14, -34, 48, 26, -9, 1], [91, 61, 27, -54, 19, -21, 2], [8, 43, -42, 36, 24, -5, 1.5],
+  [18, 91, 34, -45, 18, -20, 1], [27, 7, -26, 58, 22, -12, 1.5], [36, 52, 48, -36, 25, -1, 1],
+  [44, 29, -35, 44, 17, -16, 2], [52, 94, 29, -39, 23, -7, 1], [60, 47, -43, 51, 21, -19, 1.5],
+  [68, 22, 39, -47, 26, -4, 1], [76, 88, -31, 34, 19, -14, 2], [85, 34, 46, 43, 24, -10, 1],
+  [95, 6, -38, 52, 20, -22, 1.5], [3, 78, 33, -41, 25, -17, 1], [97, 83, -29, -46, 18, -6, 2],
+] as const;
+
 const serviceIcons: Record<(typeof services)[number]["id"], LucideIcon> = {
-  construccion: Building2,
-  revoques: Layers3,
-  pisos: Grid2X2,
-  piletas: Waves,
-  instalaciones: DoorOpen,
+  estructuras: Building2,
+  mamposteria: Layers3,
   refacciones: PaintRoller,
 };
 
@@ -66,14 +69,13 @@ function WhatsAppIcon({ size = 22 }: { size?: number }) {
 type WhatsAppLinkProps = {
   children: ReactNode;
   className?: string;
-  message: string;
   ariaLabel?: string;
 };
 
-function WhatsAppLink({ children, className, message, ariaLabel }: WhatsAppLinkProps) {
+function WhatsAppLink({ children, className, ariaLabel }: WhatsAppLinkProps) {
   return (
     <a
-      href={whatsappUrl(message)}
+      href={whatsappUrl()}
       className={className}
       aria-label={ariaLabel}
       target="_blank"
@@ -81,6 +83,44 @@ function WhatsAppLink({ children, className, message, ariaLabel }: WhatsAppLinkP
     >
       {children}
     </a>
+  );
+}
+
+function IntroLoader() {
+  return (
+    <div className="intro-loader" role="status" aria-label="Cargando Zetta Obras">
+      <span className="intro-loader__name">ZETTA OBRAS</span>
+      <svg className="intro-loader__bricks" viewBox="0 0 240 180" aria-hidden="true">
+        <path className="intro-loader__ground" d="M18 164h204" />
+        <g className="intro-loader__frame">
+          <path className="intro-loader__beam" d="M30 158V67h180v91M21 68 120 18l99 50M30 67h180M120 18v19" />
+          <path className="intro-loader__beam intro-loader__beam--detail" d="m40 63 80-40 80 40M75 67v9m90-9v9M34 157h172" />
+        </g>
+        <g className="intro-loader__window">
+          <path d="M151 100h37v17h-37z" />
+          <path d="M169.5 100v17m-18.5-8.5h37" />
+        </g>
+        <g className="intro-loader__stack">
+          <rect className="intro-loader__brick" x="34" y="138" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="73" y="138" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="151" y="138" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="34" y="119" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="73" y="119" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="151" y="119" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="34" y="100" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="73" y="100" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="112" y="100" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="34" y="81" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="73" y="81" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="112" y="81" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="151" y="81" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="34" y="62" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="73" y="62" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="112" y="62" width="37" height="17" rx="2" />
+          <rect className="intro-loader__brick" x="151" y="62" width="37" height="17" rx="2" />
+        </g>
+      </svg>
+    </div>
   );
 }
 
@@ -122,11 +162,13 @@ function Header({ menuOpen, setMenuOpen }: { menuOpen: boolean; setMenuOpen: (op
     <>
       <header className={`site-header${scrolled || menuOpen ? " site-header--solid" : ""}`}>
         <div className="site-header__inner page-container">
-          <a className="brand" href="#inicio" onClick={() => setMenuOpen(false)} aria-label="Ezequiel Zapata, ir al inicio">
-            <span className="brand__mark" aria-hidden="true">EZ<span /></span>
+          <a className="brand" href="#inicio" onClick={() => setMenuOpen(false)} aria-label="Zetta Obras, ir al inicio">
+            <span className="brand__mark" aria-hidden="true">
+              <img src="/images/zetta-obras-logo.png" alt="" />
+            </span>
             <span className="brand__text">
-              <strong>EZEQUIEL ZAPATA</strong>
-              <small>CONSTRUCCIÓN Y ALBAÑILERÍA</small>
+              <strong>ZETTA OBRAS</strong>
+              <small>CARLOS ZAPATA E HIJOS</small>
             </span>
           </a>
 
@@ -136,7 +178,7 @@ function Header({ menuOpen, setMenuOpen }: { menuOpen: boolean; setMenuOpen: (op
             ))}
           </nav>
 
-          <WhatsAppLink className="header-contact" message={whatsappMessages.quote}>
+          <WhatsAppLink className="header-contact">
             Pedir presupuesto <ArrowUpRight size={17} strokeWidth={1.8} />
           </WhatsAppLink>
 
@@ -170,7 +212,7 @@ function Header({ menuOpen, setMenuOpen }: { menuOpen: boolean; setMenuOpen: (op
             ))}
           </div>
           <div className="mobile-nav__bottom">
-            <WhatsAppLink className="button button--accent" message={whatsappMessages.quote}>
+            <WhatsAppLink className="button button--accent">
               Pedir presupuesto <ArrowUpRight size={19} />
             </WhatsAppLink>
             <p>Villa Constitución y alrededores</p>
@@ -183,7 +225,7 @@ function Header({ menuOpen, setMenuOpen }: { menuOpen: boolean; setMenuOpen: (op
 
 function Hero() {
   return (
-    <section className="hero" id="inicio" aria-labelledby="hero-title">
+    <section className="hero brick-surface" id="inicio" aria-labelledby="hero-title">
       <div className="hero__media" aria-hidden="true">
         <div className="hero__architecture">
           <span className="hero__architecture-outline" />
@@ -199,7 +241,7 @@ function Hero() {
           <img
             className="hero__photo"
             src={siteMedia.hero}
-            alt="Trabajo de construcción realizado por Ezequiel Zapata"
+            alt="Identidad de Zetta Obras, grupo de construcción de Carlos Zapata e hijos"
             fetchPriority="high"
             decoding="async"
           />
@@ -213,17 +255,14 @@ function Hero() {
             <span aria-hidden="true" /> CONSTRUCCIÓN · ALBAÑILERÍA · REFACCIONES
           </p>
           <h1 className="hero__name hero-enter hero-enter--two">
-            <span>Ezequiel</span>
-            <span>Zapata<span className="hero__period">.</span></span>
+            <span>ZETTA</span>
+            <span>OBRAS</span>
           </h1>
           <div className="hero__statement hero-enter hero-enter--three">
-            <h2 id="hero-title">Construimos y transformamos tus espacios.</h2>
-            <p>
-              Soluciones en albañilería, construcción y remodelación. Casi 10 años de experiencia
-              trabajando con compromiso y dedicación en cada proyecto.
-            </p>
+            <h2 id="hero-title">Construcción y albañilería para cada proyecto.</h2>
+            <p>Carlos Zapata e hijos, grupo de construcción con más de 15 años de trabajo en el rubro.</p>
             <div className="hero__actions">
-              <WhatsAppLink className="button button--accent" message={whatsappMessages.general}>
+              <WhatsAppLink className="button button--accent">
                 Consultar por WhatsApp <ArrowUpRight size={20} strokeWidth={1.8} />
               </WhatsAppLink>
               <a className="button button--outline-light" href="#trabajos">
@@ -243,13 +282,13 @@ function Hero() {
 
 function About() {
   return (
-    <section className="about section-space" id="sobre-mi" aria-labelledby="about-title">
+    <section className="about section-space brick-surface" id="sobre-mi" aria-labelledby="about-title">
       <div className="page-container about__grid">
         <div className="about__visual" data-reveal>
           {siteMedia.about ? (
             <img
               src={siteMedia.about}
-              alt="Ezequiel Zapata con casco y ropa de trabajo en una obra"
+              alt="Logo de Zetta Obras, grupo de construcción de Carlos Zapata e hijos"
               loading="lazy"
               decoding="async"
             />
@@ -257,25 +296,19 @@ function About() {
             <div className="about__graphic" aria-hidden="true">
               <span className="about__graphic-grid" />
               <span className="about__graphic-outline" />
-              <span className="about__graphic-letter">EZ<span>.</span></span>
+              <span className="about__graphic-letter">ZO<span>.</span></span>
             </div>
           )}
-          <div className="about__visual-caption">
-            <span>EZEQUIEL ZAPATA</span>
-            <span>OFICIO Y DEDICACIÓN</span>
-          </div>
         </div>
 
         <div className="about__content" data-reveal>
-          <SectionKicker number="01">Sobre mí</SectionKicker>
-          <h2 className="section-title" id="about-title">Experiencia que se construye con cada proyecto<span className="accent-dot">.</span></h2>
+          <SectionKicker number="01">Quiénes somos</SectionKicker>
+          <h2 className="section-title" id="about-title">Experiencia en cada etapa de obra<span className="accent-dot">.</span></h2>
           <div className="about__copy">
-            <p className="about__lead">Soy Ezequiel Zapata, trabajador independiente dedicado a la construcción y la albañilería.</p>
-            <p>Cuento con casi 10 años de experiencia realizando trabajos de construcción, refacciones y terminaciones.</p>
-            <p>Me especializo en diferentes etapas de obra, desde estructuras y levantamiento de paredes hasta colocación de pisos, revestimientos y terminaciones.</p>
-            <p>Mi objetivo es ofrecer un trabajo responsable, prolijo y adaptado a las necesidades de cada cliente.</p>
+            <p className="about__lead">Somos Carlos Zapata e hijos, un grupo familiar de construcción y albañilería.</p>
+            <p>Tenemos más de 15 años de trabajo en obras, refacciones y terminaciones.</p>
+            <p>Nos adaptamos a las características de cada proyecto y a las necesidades de cada cliente.</p>
           </div>
-          <a className="text-link" href="#servicios">Conocé mis servicios <ArrowUpRight size={19} strokeWidth={1.8} /></a>
         </div>
       </div>
     </section>
@@ -283,52 +316,30 @@ function About() {
 }
 
 function Services() {
-  const [openService, setOpenService] = useState<string | null>(services[0].id);
-
   return (
     <section className="services section-space" id="servicios" aria-labelledby="services-title">
       <div className="page-container">
         <div className="section-heading" data-reveal>
           <div>
             <SectionKicker number="02">Servicios</SectionKicker>
-            <h2 className="section-title" id="services-title">Soluciones para cada etapa de tu obra<span className="accent-dot">.</span></h2>
+            <h2 className="section-title" id="services-title">Trabajos que podés contratar<span className="accent-dot">.</span></h2>
           </div>
-          <p>Trabajos de construcción, albañilería y remodelación, desde la estructura hasta los detalles finales.</p>
         </div>
 
-        <div className="service-list" data-reveal>
+        <div className="service-grid" data-reveal>
           {services.map((service, index) => {
             const Icon = serviceIcons[service.id];
-            const isOpen = openService === service.id;
             return (
-              <article className={`service-row${isOpen ? " service-row--open" : ""}`} key={service.id}>
-                <h3>
-                  <button
-                    className="service-row__toggle"
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={`service-panel-${service.id}`}
-                    onClick={() => setOpenService(isOpen ? null : service.id)}
-                  >
-                    <span className="service-row__number">0{index + 1}</span>
-                    <span className="service-row__icon"><Icon size={25} strokeWidth={1.35} aria-hidden="true" /></span>
-                    <span className="service-row__title">{service.title}</span>
-                    <span className="service-row__plus" aria-hidden="true">
-                      {isOpen ? <Minus size={22} strokeWidth={1.5} /> : <Plus size={22} strokeWidth={1.5} />}
-                    </span>
-                  </button>
-                </h3>
-                <div className="service-row__panel" id={`service-panel-${service.id}`} hidden={!isOpen}>
-                  <ul>
-                    {service.items.map((item) => <li key={item}>{item}</li>)}
-                  </ul>
-                  <WhatsAppLink
-                    className="text-link service-row__link"
-                    message={`Hola Ezequiel, vi tu página web y quisiera consultarte por ${service.title.toLowerCase()}.`}
-                  >
-                    Consultar por este servicio <ArrowUpRight size={19} strokeWidth={1.8} />
-                  </WhatsAppLink>
+              <article className="service-card" key={service.id}>
+                <div className="service-card__top">
+                  <span className="service-card__number">0{index + 1}</span>
+                  <span className="service-card__icon"><Icon size={24} strokeWidth={1.4} aria-hidden="true" /></span>
                 </div>
+                <h3>{service.title}</h3>
+                <p className="service-card__description">{service.description}</p>
+                <ul>
+                  {service.items.map((item) => <li key={item}>{item}</li>)}
+                </ul>
               </article>
             );
           })}
@@ -382,7 +393,7 @@ function Lightbox({
     <dialog
       ref={dialogRef}
       className="lightbox"
-      aria-label={`Fotografía: ${project.title}`}
+      aria-label={`Fotografía: ${project.title || project.alt}`}
       onCancel={onClose}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
@@ -398,6 +409,7 @@ function Lightbox({
             src={showBefore && project.beforeImage ? project.beforeImage : project.image}
             alt={showBefore && project.beforeAlt ? project.beforeAlt : project.alt}
             decoding="async"
+            draggable={false}
           />
           {items.length > 1 && (
             <>
@@ -417,7 +429,7 @@ function Lightbox({
           )}
         </div>
         <div className="lightbox__bottom">
-          <div><span>{project.category}</span><strong>{project.title}</strong></div>
+          <div><span>{project.category}</span>{project.title && <strong>{project.title}</strong>}</div>
           {project.beforeImage && (
             <div className="lightbox__compare" aria-label="Comparar el antes y el después">
               <button type="button" className={showBefore ? "is-active" : ""} onClick={() => setShowBefore(true)}>Antes</button>
@@ -431,86 +443,80 @@ function Lightbox({
 }
 
 function Portfolio() {
-  const [category, setCategory] = useState("Todos");
+  const sectionRef = useRef<HTMLElement>(null);
+  const [category, setCategory] = useState<(typeof projectCategories)[number]["name"] | null>(null);
+  const previousCategory = useRef(category);
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const categories = useMemo(() => ["Todos", ...new Set(projects.map((project) => project.category))], []);
   const visibleProjects = useMemo(
-    () => category === "Todos" ? projects : projects.filter((project) => project.category === category),
+    () => category ? projects.filter((project) => project.category === category) : [],
     [category],
   );
 
+  useEffect(() => {
+    if (previousCategory.current === category) return;
+    previousCategory.current = category;
+    sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [category]);
+
   return (
-    <section className="portfolio section-space" id="trabajos" aria-labelledby="portfolio-title">
+    <section ref={sectionRef} className="portfolio section-space brick-surface" id="trabajos" aria-labelledby="portfolio-title">
       <div className="page-container">
         <div className="section-heading section-heading--light" data-reveal>
           <div>
-            <SectionKicker number="03" light>Trabajos</SectionKicker>
+            <SectionKicker number="03" light>Trabajos realizados</SectionKicker>
             <h2 className="section-title" id="portfolio-title">Trabajos realizados<span className="accent-dot">.</span></h2>
           </div>
-          <p>Cada proyecto refleja el compromiso y la dedicación puestos en cada detalle.</p>
+          <p>{category ? `Trabajos de ${category.toLocaleLowerCase("es-AR")}.` : "Conocé algunos de los proyectos en los que trabajé."}</p>
         </div>
 
-        {projects.length > 0 ? (
+        {category ? (
           <>
-            <div className="portfolio__filters" role="group" aria-label="Filtrar trabajos por categoría" data-reveal>
-              {categories.map((item) => (
-                <button
-                  key={item}
-                  type="button"
-                  className={category === item ? "is-active" : ""}
-                  aria-pressed={category === item}
-                  onClick={() => { setCategory(item); setSelectedIndex(null); }}
-                >{item}</button>
-              ))}
-            </div>
-            <div className="gallery-grid" data-reveal>
+            <button className="portfolio__back" type="button" onClick={() => { setCategory(null); setSelectedIndex(null); }}>
+              <ArrowLeft size={21} aria-hidden="true" /> Volver a categorías
+            </button>
+            <div className={`gallery-grid${category === "ESTRUCTURAS" || category === "MAMPOSTERÍA" ? " gallery-grid--uniform" : ""}`} data-reveal>
               {visibleProjects.map((project, index) => (
                 <button
                   key={project.id}
                   type="button"
                   className={`gallery-item gallery-item--${project.layout}`}
                   onClick={() => setSelectedIndex(index)}
-                  aria-label={`Ampliar fotografía: ${project.title}`}
+                  aria-label={`Ampliar fotografía: ${project.title || project.alt}`}
                 >
-                  <img
-                    src={project.image}
-                    alt={project.alt}
-                    loading="lazy"
-                    decoding="async"
-                    sizes="(max-width: 700px) 100vw, (max-width: 1024px) 50vw, 65vw"
-                  />
+                  <img src={project.image} alt={project.alt} loading="lazy" decoding="async" sizes="(max-width: 700px) 50vw, (max-width: 1024px) 50vw, 33vw" />
                   <span className="gallery-item__shade" />
-                  <span className="gallery-item__info"><small>{project.category}{project.beforeImage ? " · Antes / Después" : ""}</small><strong>{project.title}</strong></span>
+                  <span className="gallery-item__info"><small>{project.beforeImage ? "Antes / Después" : project.category}</small>{project.title && <strong>{project.title}</strong>}</span>
                   <span className="gallery-item__open" aria-hidden="true"><ArrowUpRight size={22} strokeWidth={1.6} /></span>
                 </button>
               ))}
             </div>
           </>
         ) : (
-          <div className="portfolio-empty" data-reveal>
-            <div className="portfolio-empty__frame portfolio-empty__frame--main">
-              <span className="portfolio-empty__index">01 / REGISTRO DE OBRA</span>
-              <div className="portfolio-empty__copy">
-                <span className="portfolio-empty__cross" aria-hidden="true">+</span>
-                <h3>Las obras hablan<br />por sí solas.</h3>
-                <p>Las fotografías reales de los trabajos se incorporarán aquí próximamente.</p>
-              </div>
-              <span className="portfolio-empty__corner" aria-hidden="true" />
-            </div>
-            <div className="portfolio-empty__frame portfolio-empty__frame--small">
-              <span className="portfolio-empty__index">02 / FOTOGRAFÍA REAL</span>
-              <span className="portfolio-empty__cross" aria-hidden="true">+</span>
-              <span className="portfolio-empty__note">ESPACIO PARA PROYECTOS</span>
-            </div>
-            <div className="portfolio-empty__frame portfolio-empty__frame--small">
-              <span className="portfolio-empty__index">03 / FOTOGRAFÍA REAL</span>
-              <span className="portfolio-empty__cross" aria-hidden="true">+</span>
-              <span className="portfolio-empty__note">ESPACIO PARA PROYECTOS</span>
-            </div>
+          <div className="portfolio-categories" data-reveal>
+            {projectCategories.map((item) => {
+              const categoryProjects = projects.filter((project) => project.category === item.name);
+              const cover = item.name === "ESTRUCTURAS"
+                ? categoryProjects.find((project) => project.id === "base-columna") ?? categoryProjects[0]
+                : categoryProjects[0];
+              return (
+            <button
+              key={item.name}
+              type="button"
+              className="portfolio-category"
+              onClick={() => setCategory(item.name)}
+              aria-label={`Abrir la galería ${item.name}`}
+            >
+              <img src={cover.image} alt="" loading="lazy" decoding="async" />
+              <span className="gallery-item__shade" />
+              <span className="portfolio-category__hint">👆 APRETÁ PARA VER MÁS</span>
+              <span className="portfolio-category__name">{item.name}</span>
+            </button>
+              );
+            })}
           </div>
         )}
       </div>
-      {selectedIndex !== null && visibleProjects.length > 0 && (
+      {selectedIndex !== null && (
         <Lightbox
           items={visibleProjects}
           index={selectedIndex}
@@ -522,84 +528,30 @@ function Portfolio() {
   );
 }
 
-function Experience() {
-  const commitments = [
-    "Atención directa y personalizada",
-    "Trabajos de construcción y refacción",
-    "Diferentes especialidades en albañilería",
-    "Villa Constitución y alrededores",
-  ];
-
-  return (
-    <section className="experience section-space" aria-labelledby="experience-title">
-      <div className="page-container">
-        <div data-reveal>
-          <SectionKicker number="04">Experiencia y confianza</SectionKicker>
-          <h2 className="section-title" id="experience-title">Compromiso y experiencia en cada trabajo<span className="accent-dot">.</span></h2>
-        </div>
-        <div className="experience__body" data-reveal>
-          <div className="experience__years" aria-label="Casi 10 años de experiencia">
-            <span className="experience__almost">CASI</span>
-            <strong>10</strong>
-            <span className="experience__years-label">AÑOS DE<br />EXPERIENCIA</span>
-          </div>
-          <div className="experience__list">
-            {commitments.map((item, index) => (
-              <div className="experience__item" key={item}>
-                <span>0{index + 1}</span>
-                <p>{item}</p>
-                <ArrowUpRight size={20} strokeWidth={1.3} aria-hidden="true" />
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function CallToAction() {
-  return (
-    <section className="cta-section" aria-labelledby="cta-title">
-      <div className="page-container cta-section__inner" data-reveal>
-        <div>
-          <span className="cta-section__eyebrow">HABLEMOS DE TU IDEA</span>
-          <h2 id="cta-title">¿Tenés un proyecto en mente<span>?</span></h2>
-        </div>
-        <div className="cta-section__bottom">
-          <p>Contame qué necesitás hacer. Contactame directamente por WhatsApp y conversemos sobre tu próximo proyecto.</p>
-          <WhatsAppLink className="button button--dark" message={whatsappMessages.project}>
-            Hablar por WhatsApp <ArrowUpRight size={21} strokeWidth={1.8} />
-          </WhatsAppLink>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Contact() {
   return (
-    <section className="contact section-space" id="contacto" aria-labelledby="contact-title">
+    <section className="contact section-space brick-surface" id="contacto" aria-labelledby="contact-title">
       <div className="page-container contact__grid">
         <div data-reveal>
-          <SectionKicker number="05">Contacto</SectionKicker>
-          <h2 className="section-title" id="contact-title">Estamos para ayudarte con tu próximo proyecto<span className="accent-dot">.</span></h2>
+          <SectionKicker number="04">Contacto</SectionKicker>
+          <h2 className="section-title" id="contact-title">¿Tenés un proyecto en mente<span className="accent-dot">?</span></h2>
         </div>
         <div className="contact__details" data-reveal>
           <div className="contact__block">
             <span className="contact__label">CONTACTO DIRECTO</span>
-            <h3>Ezequiel Zapata</h3>
-            <p>Construcción y albañilería.</p>
+            <h3>Carlos Zapata e hijos</h3>
+            <p>Grupo de construcción y albañilería.</p>
             <p>Villa Constitución y alrededores.</p>
           </div>
           <div className="contact__block contact__block--phone">
             <span className="contact__label">WHATSAPP</span>
-            <WhatsAppLink className="contact__phone" message={whatsappMessages.general}>
+            <WhatsAppLink className="contact__phone" ariaLabel="Escribir por WhatsApp">
               {displayPhone} <ArrowUpRight size={24} strokeWidth={1.4} />
             </WhatsAppLink>
           </div>
-          <WhatsAppLink className="button button--accent" message={whatsappMessages.general}>
-            Escribir por WhatsApp <ArrowUpRight size={20} strokeWidth={1.8} />
+          <p>Contactanos para conversar sobre tu próximo trabajo y solicitar un presupuesto.</p>
+          <WhatsAppLink className="button button--accent">
+            Contactar por WhatsApp <ArrowUpRight size={20} strokeWidth={1.8} />
           </WhatsAppLink>
         </div>
       </div>
@@ -609,20 +561,20 @@ function Contact() {
 
 function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer brick-surface">
       <div className="page-container">
         <div className="footer__main">
           <div className="footer__identity">
-            <a href="#inicio" className="footer__name">Ezequiel<br />Zapata<span>.</span></a>
-            <p>Construcción · Albañilería · Refacciones</p>
+            <a href="#inicio" className="footer__name">ZETTA<br />OBRAS<span>.</span></a>
+            <p>Carlos Zapata e hijos · Construcción · Albañilería</p>
           </div>
           <div className="footer__information">
             <div><span>ZONA DE TRABAJO</span><p>Villa Constitución<br />y alrededores.</p></div>
-            <div><span>CONTACTO</span><WhatsAppLink message={whatsappMessages.general}>WhatsApp: {displayPhone}</WhatsAppLink></div>
+            <div><span>CONTACTO</span><WhatsAppLink>WhatsApp: {displayPhone}</WhatsAppLink></div>
           </div>
         </div>
         <div className="footer__bottom">
-          <p>Construyendo y transformando espacios con experiencia y compromiso.</p>
+          <p>Más de 15 años de trabajo en Villa Constitución y alrededores.</p>
           <a href="#inicio">Volver arriba <ArrowUpRight size={16} strokeWidth={1.8} /></a>
         </div>
       </div>
@@ -634,11 +586,10 @@ function FloatingWhatsApp({ hidden }: { hidden: boolean }) {
   return (
     <WhatsAppLink
       className={`floating-whatsapp${hidden ? " floating-whatsapp--hidden" : ""}`}
-      message={whatsappMessages.general}
-      ariaLabel="Contactar a Ezequiel por WhatsApp"
+      ariaLabel="Contactar a Zetta Obras por WhatsApp"
     >
       <WhatsAppIcon size={25} />
-      <span>Hablemos</span>
+      <span>Contactanos</span>
     </WhatsAppLink>
   );
 }
@@ -661,7 +612,7 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -45px 0px" },
+      { threshold: 0.03, rootMargin: "0px 0px 240px 0px" },
     );
     elements.forEach((element) => observer.observe(element));
     return () => observer.disconnect();
@@ -669,6 +620,26 @@ export default function App() {
 
   return (
     <>
+      <IntroLoader />
+      <div className="dust-particles" aria-hidden="true">
+        {dustParticleMotion.slice(0, 12).map(([left, top, driftX, driftY, duration, delay, size], index) => (
+          <span
+            className="dust-particle"
+            key={index}
+            style={{
+              left: `${left}%`,
+              top: `${top}%`,
+              width: `${size}px`,
+              height: `${size}px`,
+              "--drift-x": `${driftX}px`,
+              "--drift-y": `${driftY}px`,
+              "--duration": `${duration}s`,
+              "--delay": `${delay}s`,
+              "--twinkle-delay": `${delay / 2}s`,
+            } as CSSProperties}
+          />
+        ))}
+      </div>
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main id="contenido">
@@ -676,8 +647,6 @@ export default function App() {
         <About />
         <Services />
         <Portfolio />
-        <Experience />
-        <CallToAction />
         <Contact />
       </main>
       <Footer />

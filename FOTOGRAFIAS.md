@@ -1,8 +1,8 @@
 # Fotografías reales del sitio
 
-La carpeta `public/images/` contiene fotografías reales entregadas para el sitio, incluida una foto de Ezequiel. La galería ya está conectada a los trabajos correspondientes desde `src/data/site.ts`.
+La carpeta `public/images/` contiene las fotografías reales de los trabajos y el logo de Zetta Obras. La galería ya está conectada a los trabajos correspondientes desde `src/data/site.ts`.
 
-Para agregar futuras fotos, guardarlas en `public/images/` y sumar el trabajo al arreglo `projects`. La foto personal se configura en `siteMedia.about`; la imagen de portada ilustrada se conserva para mantener el diseño actual.
+Para agregar futuras fotos, guardarlas en `public/images/` y sumar el trabajo al arreglo `projects`. El logo institucional se configura en `siteMedia.about`.
 
 ```ts
 {

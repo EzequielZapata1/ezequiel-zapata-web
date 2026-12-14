@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300" fill="none">
+  <defs>
+    <linearGradient id="mortar" x1="0" y1="0" x2="600" y2="300" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#656a6b"/>
+      <stop offset=".48" stop-color="#4e5355"/>
+      <stop offset="1" stop-color="#353a3c"/>
+    </linearGradient>
+    <linearGradient id="brickA" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#777b7c"/>
+      <stop offset=".16" stop-color="#656a6c"/>
+      <stop offset=".78" stop-color="#505557"/>
+      <stop offset="1" stop-color="#414648"/>
+    </linearGradient>
+    <linearGradient id="brickB" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#707576"/>
+      <stop offset=".2" stop-color="#5d6264"/>
+      <stop offset=".82" stop-color="#484d4f"/>
+      <stop offset="1" stop-color="#3d4244"/>
+    </linearGradient>
+    <linearGradient id="brickC" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#686d6f"/>
+      <stop offset=".22" stop-color="#575c5e"/>
+      <stop offset=".8" stop-color="#44494b"/>
+      <stop offset="1" stop-color="#383d3f"/>
+    </linearGradient>
+    <filter id="grain" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="18" stitchTiles="stitch" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0" result="grayNoise"/>
+      <feComponentTransfer in="grayNoise" result="softNoise"><feFuncA type="table" tableValues="0 .12"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="softNoise" mode="soft-light"/>
+    </filter>
+    <pattern id="brickwork" width="600" height="300" patternUnits="userSpaceOnUse">
+      <rect width="600" height="300" fill="url(#mortar)"/>
+      <g stroke="#9a9d9c" stroke-opacity=".28" stroke-width="1">
+        <path fill="url(#brickA)" d="M3 3H197L198 94H3L2 48Z"/>
+        <path fill="url(#brickB)" d="M203 3H397L398 94H202L202 52Z"/>
+        <path fill="url(#brickC)" d="M403 3H597L598 94H402L402 40Z"/>
+        <path fill="url(#brickB)" d="M3 103H97V194H2Z"/>
+        <path fill="url(#brickC)" d="M103 103H297V194H102Z"/>
+        <path fill="url(#brickA)" d="M303 103H497V194H302Z"/>
+        <path fill="url(#brickB)" d="M503 103H598V194H502Z"/>
+        <path fill="url(#brickC)" d="M3 203H197L198 294H2Z"/>
+        <path fill="url(#brickA)" d="M203 203H397L398 294H202Z"/>
+        <path fill="url(#brickB)" d="M403 203H597L598 294H402Z"/>
+      </g>
+      <g stroke="#c3c5c3" stroke-opacity=".12" stroke-width="1">
+        <path d="M8 10H186M208 10H386M408 10H586M8 110H87M108 110H286M308 110H486M508 110H588M8 210H186M208 210H386M408 210H586"/>
+        <path d="M10 18V35M194 68V85M214 22V46M393 49V67M414 20V37M590 61V78M10 125V143M291 153V174M312 121V141M492 160V181M512 126V148M590 115V134M12 221V240M192 258V278M213 223V244M392 263V282M412 218V236M590 247V268"/>
+      </g>
+      <rect width="600" height="300" fill="#c8cac7" opacity=".13" filter="url(#grain)"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="300" fill="url(#brickwork)"/>
+</svg>
