@@ -466,7 +466,7 @@ function Portfolio() {
             <SectionKicker number="03" light>Trabajos realizados</SectionKicker>
             <h2 className="section-title" id="portfolio-title">Trabajos realizados<span className="accent-dot">.</span></h2>
           </div>
-          <p>{category ? `Trabajos de ${category.toLocaleLowerCase("es-AR")}.` : "Conocé algunos de los proyectos en los que trabajé."}</p>
+          <p>{category ? `Trabajos de ${category.toLocaleLowerCase("es-AR")}.` : "Conocé algunos de los proyectos que realizamos."}</p>
         </div>
 
         {category ? (
