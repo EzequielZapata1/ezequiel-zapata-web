@@ -107,7 +107,7 @@ function IntroLoader() {
   );
 }
 
-function PremiumCursor() {
+function PremiumCursor({ inLightbox = false }: { inLightbox?: boolean }) {
   const cursorRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -115,7 +115,7 @@ function PremiumCursor() {
     const desktopPointer = window.matchMedia("(min-width: 1021px) and (hover: hover) and (pointer: fine)");
     if (!cursor || !desktopPointer.matches) return;
 
-    document.documentElement.classList.add("has-premium-cursor");
+    if (!inLightbox) document.documentElement.classList.add("has-premium-cursor");
     const move = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
       cursor.style.left = `${event.clientX}px`;
@@ -138,14 +138,14 @@ function PremiumCursor() {
     window.addEventListener("pointerout", leave, { passive: true });
     window.addEventListener("blur", release);
     return () => {
-      document.documentElement.classList.remove("has-premium-cursor");
+      if (!inLightbox) document.documentElement.classList.remove("has-premium-cursor");
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerdown", press);
       window.removeEventListener("pointerup", release);
       window.removeEventListener("pointerout", leave);
       window.removeEventListener("blur", release);
     };
-  }, []);
+  }, [inLightbox]);
 
   return (
     <div className="premium-cursor" ref={cursorRef} aria-hidden="true">
@@ -448,6 +448,7 @@ function Lightbox({
         if (event.target === event.currentTarget) onClose();
       }}
     >
+      <PremiumCursor inLightbox />
       <div className="lightbox__content">
         <div className="lightbox__top">
           <span>TRABAJOS REALIZADOS <span className="lightbox__count">/ {String(index + 1).padStart(2, "0")} DE {String(items.length).padStart(2, "0")}</span></span>
