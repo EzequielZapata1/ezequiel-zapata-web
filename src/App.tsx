@@ -107,6 +107,54 @@ function IntroLoader() {
   );
 }
 
+function PremiumCursor() {
+  const cursorRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const cursor = cursorRef.current;
+    const desktopPointer = window.matchMedia("(min-width: 1021px) and (hover: hover) and (pointer: fine)");
+    if (!cursor || !desktopPointer.matches) return;
+
+    document.documentElement.classList.add("has-premium-cursor");
+    const move = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      cursor.style.left = `${event.clientX}px`;
+      cursor.style.top = `${event.clientY}px`;
+      cursor.classList.add("is-visible");
+      const target = event.target instanceof Element ? event.target : null;
+      cursor.classList.toggle(
+        "is-active",
+        Boolean(target?.closest("a, button, [role='button'], input, textarea, select, summary, [tabindex]:not([tabindex='-1']), .service-card, .portfolio-category, .gallery-item, .portfolio__back, .portfolio__filters button, .lightbox__close, .lightbox__arrow, .lightbox__compare button")),
+      );
+    };
+    const press = () => cursor.classList.add("is-pressed");
+    const release = () => cursor.classList.remove("is-pressed");
+    const leave = (event: PointerEvent) => {
+      if (event.relatedTarget == null) cursor.classList.remove("is-visible", "is-active", "is-pressed");
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("pointerdown", press, { passive: true });
+    window.addEventListener("pointerup", release, { passive: true });
+    window.addEventListener("pointerout", leave, { passive: true });
+    window.addEventListener("blur", release);
+    return () => {
+      document.documentElement.classList.remove("has-premium-cursor");
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerdown", press);
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointerout", leave);
+      window.removeEventListener("blur", release);
+    };
+  }, []);
+
+  return (
+    <div className="premium-cursor" ref={cursorRef} aria-hidden="true">
+      <span className="premium-cursor__ring" />
+      <span className="premium-cursor__core" />
+    </div>
+  );
+}
+
 function SectionKicker({ number, children, light = false }: { number: string; children: ReactNode; light?: boolean }) {
   return (
     <div className={`section-kicker${light ? " section-kicker--light" : ""}`}>
@@ -622,6 +670,7 @@ export default function App() {
   return (
     <>
       <IntroLoader />
+      <PremiumCursor />
       <div className="dust-particles" aria-hidden="true">
         {dustParticleMotion.slice(0, 12).map(([left, top, driftX, driftY, duration, delay, size], index) => (
           <span
