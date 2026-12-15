@@ -2,7 +2,7 @@ export const whatsappNumber = "5493400536380";
 export const displayPhone = "+54 9 3400 53-6380";
 
 export function whatsappUrl() {
-  const message = "Hola, quería consultar a Carlos Zapata e hijos por un trabajo de construcción o albañilería. ¿Podrían contarme más y pasarme un presupuesto?";
+  const message = "Hola, ZETTA OBRAS. Quisiera consultar por un trabajo de construcción y solicitar un presupuesto. Gracias.";
   return `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 }
 
