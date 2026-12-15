@@ -112,12 +112,11 @@ function PremiumCursor({ inLightbox = false }: { inLightbox?: boolean }) {
 
   useEffect(() => {
     const cursor = cursorRef.current;
-    const desktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
-    if (!cursor || !desktopPointer.matches) return;
+    if (!cursor) return;
 
-    if (!inLightbox) document.documentElement.classList.add("has-premium-cursor");
     const move = (event: PointerEvent) => {
       if (event.pointerType !== "mouse") return;
+      document.documentElement.classList.add("has-premium-cursor");
       cursor.style.left = `${event.clientX}px`;
       cursor.style.top = `${event.clientY}px`;
       cursor.classList.add("is-visible");
