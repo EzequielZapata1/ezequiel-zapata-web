@@ -112,7 +112,7 @@ function PremiumCursor({ inLightbox = false }: { inLightbox?: boolean }) {
 
   useEffect(() => {
     const cursor = cursorRef.current;
-    const desktopPointer = window.matchMedia("(min-width: 1021px) and (hover: hover) and (pointer: fine)");
+    const desktopPointer = window.matchMedia("(hover: hover) and (pointer: fine)");
     if (!cursor || !desktopPointer.matches) return;
 
     if (!inLightbox) document.documentElement.classList.add("has-premium-cursor");
