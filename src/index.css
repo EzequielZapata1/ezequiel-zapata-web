@@ -380,6 +380,7 @@ section[id] { position: relative; scroll-margin-top: 86px; }
 
 /* About */
 .about { position: relative; isolation: isolate; overflow: hidden; background: #fff; }
+.about.section-space { padding-block: clamp(52px, 6vw, 82px); }
 .about::before { content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 4% 6%, rgba(17, 17, 17, .075), transparent 30%), radial-gradient(ellipse at 96% 88%, rgba(17, 17, 17, .065), transparent 32%), linear-gradient(135deg, transparent 0 49.8%, rgba(17, 17, 17, .035) 50%, transparent 50.2%); }
 .about > .page-container { position: relative; z-index: 1; }
 .about__grid { display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr); align-items: center; gap: clamp(65px, 9vw, 145px); }
