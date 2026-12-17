@@ -278,6 +278,9 @@ section[id] { position: relative; scroll-margin-top: 86px; }
   min-height: 43px;
   padding: 11px 15px;
   border: 1px solid rgba(255, 255, 255, .55);
+  background-image: radial-gradient(rgba(255, 204, 0, .28) 1px, transparent 1.2px);
+  background-size: 9px 9px;
+  background-position: right 8px center;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .09em;
@@ -286,7 +289,7 @@ section[id] { position: relative; scroll-margin-top: 86px; }
   white-space: nowrap;
 }
 
-.header-contact:hover { border-color: var(--accent); background: var(--accent); }
+.header-contact:hover { border-color: var(--accent); background-color: var(--accent); }
 .menu-toggle { display: none; align-items: center; gap: 11px; border: 0; background: transparent; color: #111; }
 .menu-toggle span { font-size: 11px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
 
