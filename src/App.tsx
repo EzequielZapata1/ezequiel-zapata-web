@@ -24,7 +24,6 @@ import {
 
 const navigation = [
   { label: "Inicio", href: "#inicio" },
-  { label: "Quiénes somos", href: "#sobre-mi" },
   { label: "Trabajos", href: "#trabajos" },
   { label: "Servicios", href: "#servicios" },
   { label: "Contacto", href: "#contacto" },
@@ -328,42 +327,6 @@ function Hero() {
   );
 }
 
-function About() {
-  return (
-    <section className="about section-space brick-surface" id="sobre-mi" aria-labelledby="about-title">
-      <span className="section-divider" aria-hidden="true" />
-      <div className="page-container about__grid">
-        <div className="about__visual" data-reveal>
-          {siteMedia.about ? (
-            <img
-              src={siteMedia.about}
-              alt="Logo de Zetta Obras, grupo de construcción de Carlos Zapata e hijos"
-              loading="lazy"
-              decoding="async"
-            />
-          ) : (
-            <div className="about__graphic" aria-hidden="true">
-              <span className="about__graphic-grid" />
-              <span className="about__graphic-outline" />
-              <span className="about__graphic-letter">ZO<span>.</span></span>
-            </div>
-          )}
-        </div>
-
-        <div className="about__content" data-reveal>
-          <SectionKicker number="01">Quiénes somos</SectionKicker>
-          <h2 className="section-title" id="about-title">Experiencia en cada etapa de obra<span className="accent-dot">.</span></h2>
-          <div className="about__copy">
-            <p className="about__lead">Somos Carlos Zapata e hijos, un grupo familiar de construcción y albañilería.</p>
-            <p>Tenemos más de 15 años de trabajo en obras, refacciones y terminaciones.</p>
-            <p>Nos adaptamos a las características de cada proyecto y a las necesidades de cada cliente.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Services() {
   return (
     <section className="services section-space" id="servicios" aria-labelledby="services-title">
@@ -403,7 +366,7 @@ function Services() {
       <div className="page-container">
         <div className="section-heading" data-reveal>
           <div>
-            <SectionKicker number="03">Servicios</SectionKicker>
+            <SectionKicker number="02">Servicios</SectionKicker>
             <h2 className="section-title" id="services-title">Trabajos que podés contratar<span className="accent-dot">.</span></h2>
           </div>
         </div>
@@ -542,12 +505,12 @@ function Portfolio() {
   }, [category]);
 
   return (
-    <section ref={sectionRef} className="portfolio section-space brick-surface" id="trabajos" aria-labelledby="portfolio-title">
+    <section ref={sectionRef} className="portfolio section-space" id="trabajos" aria-labelledby="portfolio-title">
       <span className="section-divider" aria-hidden="true" />
       <div className="page-container">
-        <div className="section-heading section-heading--light" data-reveal>
+        <div className="section-heading" data-reveal>
           <div>
-            <SectionKicker number="02" light>Trabajos realizados</SectionKicker>
+            <SectionKicker number="01">Trabajos realizados</SectionKicker>
             <h2 className="section-title" id="portfolio-title">Trabajos realizados<span className="accent-dot">.</span></h2>
           </div>
           <p>{category ? `Trabajos de ${category.toLocaleLowerCase("es-AR")}.` : "Conocé algunos de los proyectos que realizamos."}</p>
@@ -618,7 +581,7 @@ function Contact() {
       <span className="section-divider" aria-hidden="true" />
       <div className="page-container contact__grid">
         <div data-reveal>
-          <SectionKicker number="04">Contacto</SectionKicker>
+          <SectionKicker number="03">Contacto</SectionKicker>
           <h2 className="section-title" id="contact-title">¿Tenés un proyecto en mente<span className="accent-dot">?</span></h2>
         </div>
         <div className="contact__details" data-reveal>
@@ -732,7 +695,6 @@ export default function App() {
       <Header menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
       <main id="contenido">
         <Hero />
-        <About />
         <Portfolio />
         <Services />
         <Contact />
