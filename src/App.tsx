@@ -513,7 +513,10 @@ function Portfolio() {
             <SectionKicker number="01">Trabajos realizados</SectionKicker>
             <h2 className="section-title" id="portfolio-title">Trabajos realizados<span className="accent-dot">.</span></h2>
           </div>
-          <p>{category ? `Trabajos de ${category.toLocaleLowerCase("es-AR")}.` : "Conocé algunos de los proyectos que realizamos."}</p>
+          <div className="portfolio__heading-side">
+            <img className="portfolio__brand-corner" src="/images/zetta-obras-portfolio.png" alt="Zetta Obras" />
+            <p>{category ? `Trabajos de ${category.toLocaleLowerCase("es-AR")}.` : "Conocé algunos de los proyectos que realizamos."}</p>
+          </div>
         </div>
 
         {category ? (
