@@ -304,6 +304,7 @@ function Hero() {
           </p>
           <div className="hero__brandmark hero-enter hero-enter--two">
             <span className="hero__brandmark-orbit" aria-hidden="true" />
+            <span className="hero__brandmark-orbit hero__brandmark-orbit--outer" aria-hidden="true" />
             <img src="/images/zetta-obras-logo.png" alt="Zetta Obras" fetchPriority="high" decoding="async" />
           </div>
           <div className="hero__statement hero-enter hero-enter--three">

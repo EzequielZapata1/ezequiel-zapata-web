@@ -367,6 +367,7 @@ section[id] { position: relative; scroll-margin-top: 86px; }
 .hero__brandmark::before { content: ""; position: absolute; z-index: -1; inset: 0; border: 1px solid rgba(245, 197, 24, .58); border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .75), 0 0 22px rgba(245, 197, 24, .08); pointer-events: none; }
 .hero__brandmark::after { content: ""; position: absolute; z-index: 1; inset: 0; border-radius: inherit; background: linear-gradient(var(--accent), var(--accent)) top 0 left 30px / 42px 3px no-repeat, linear-gradient(var(--accent), var(--accent)) top 30px left 0 / 3px 28px no-repeat, linear-gradient(var(--accent), var(--accent)) top 0 right 30px / 42px 3px no-repeat, linear-gradient(var(--accent), var(--accent)) top 30px right 0 / 3px 28px no-repeat, linear-gradient(var(--accent), var(--accent)) bottom 0 left 30px / 42px 3px no-repeat, linear-gradient(var(--accent), var(--accent)) bottom 30px left 0 / 3px 28px no-repeat, linear-gradient(var(--accent), var(--accent)) bottom 0 right 30px / 42px 3px no-repeat, linear-gradient(var(--accent), var(--accent)) bottom 30px right 0 / 3px 28px no-repeat; filter: drop-shadow(0 0 5px rgba(245, 197, 24, .55)); transform-origin: center; animation: hero-frame-sway 8s ease-in-out infinite alternate; pointer-events: none; }
 .hero__brandmark-orbit { position: absolute; z-index: 0; top: 50%; left: 50%; width: min(112%, 330px); aspect-ratio: 1; border: 1px dotted rgba(245, 197, 24, .36); border-radius: 50%; box-shadow: 0 0 18px rgba(245, 197, 24, .07), inset 0 0 18px rgba(245, 197, 24, .04); transform: translate(-50%, -50%); animation: hero-brandmark-orbit 22s linear infinite; pointer-events: none; }
+.hero__brandmark-orbit--outer { width: min(145%, 410px); border-color: rgba(245, 197, 24, .68); box-shadow: 0 0 20px rgba(245, 197, 24, .16), inset 0 0 15px rgba(245, 197, 24, .08); animation-duration: 30s; animation-direction: reverse; }
 .hero__brandmark img { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
 
 @keyframes hero-frame-sway { from { transform: rotate(-1deg) scale(1); } to { transform: rotate(1deg) scale(1.012); } }
@@ -631,6 +632,8 @@ section[id] { position: relative; scroll-margin-top: 86px; }
   .hero__eyebrow { gap: 9px; margin-bottom: 29px; font-size: 8px; letter-spacing: .13em; white-space: nowrap; }
   .hero__eyebrow > span { width: 22px; }
   .hero__brandmark { position: relative; top: auto; right: auto; width: min(100%, 450px); margin: 0 0 28px auto; }
+  .hero__brandmark-orbit { width: min(104%, 220px); }
+  .hero__brandmark-orbit--outer { width: min(126%, 265px); }
   .hero__statement { margin-top: 0; }
   .hero__statement h1 { max-width: 460px; font-size: clamp(2rem, 7.4vw, 2.8rem); letter-spacing: -.045em; line-height: 1.09; }
   .hero__statement p { margin-top: 15px; font-size: 13px; line-height: 1.65; }
