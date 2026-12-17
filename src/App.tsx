@@ -303,6 +303,7 @@ function Hero() {
             <span aria-hidden="true" /> CONSTRUCCIÓN · ALBAÑILERÍA · REFACCIONES
           </p>
           <div className="hero__brandmark hero-enter hero-enter--two">
+            <span className="hero__brandmark-orbit" aria-hidden="true" />
             <img src="/images/zetta-obras-logo.png" alt="Zetta Obras" fetchPriority="high" decoding="async" />
           </div>
           <div className="hero__statement hero-enter hero-enter--three">
