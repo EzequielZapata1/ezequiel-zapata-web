@@ -245,7 +245,7 @@ function Header({ menuOpen, setMenuOpen }: { menuOpen: boolean; setMenuOpen: (op
             <WhatsAppLink className="button button--accent">
               Pedir presupuesto <ArrowUpRight size={19} />
             </WhatsAppLink>
-            <p>Villa Constitución y alrededores</p>
+            <p>Villa Constitución y localidades vecinas</p>
           </div>
         </div>
       </nav>
@@ -321,7 +321,7 @@ function Hero() {
         </div>
         <div className="hero__location hero-enter hero-enter--four">
           <MapPin size={17} strokeWidth={1.7} aria-hidden="true" />
-          Villa Constitución y alrededores
+          Villa Constitución y localidades vecinas
         </div>
       </div>
     </section>
@@ -626,7 +626,7 @@ function Contact() {
             <span className="contact__label">CONTACTO DIRECTO</span>
             <h3>Carlos Zapata e hijos</h3>
             <p>Grupo de construcción y albañilería.</p>
-            <p>Villa Constitución y alrededores.</p>
+            <p>Villa Constitución y localidades vecinas.</p>
           </div>
           <div className="contact__block contact__block--phone">
             <span className="contact__label">WHATSAPP</span>
@@ -656,12 +656,12 @@ function Footer() {
             <p>Carlos Zapata e hijos · Construcción · Albañilería</p>
           </div>
           <div className="footer__information">
-            <div><span>ZONA DE TRABAJO</span><p>Villa Constitución<br />y alrededores.</p></div>
+            <div><span>ZONA DE TRABAJO</span><p>Villa Constitución<br />y localidades vecinas.</p></div>
             <div><span>CONTACTO</span><WhatsAppLink>WhatsApp: {displayPhone}</WhatsAppLink></div>
           </div>
         </div>
         <div className="footer__bottom">
-          <p>Más de 15 años de trabajo.<br />Villa Constitución y alrededores.</p>
+          <p>Más de 15 años de trabajo.<br />Villa Constitución y localidades vecinas.</p>
           <a href="#inicio">Volver arriba <ArrowUpRight size={16} strokeWidth={1.8} /></a>
         </div>
       </div>

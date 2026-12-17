@@ -6,6 +6,6 @@
   <text x="54" y="366" font-family="Arial, sans-serif" font-weight="800" font-size="110" letter-spacing="-6" fill="#ffffff">OBRAS</text>
   <path d="M54 426h520" stroke="#ffffff" stroke-opacity=".35"/>
   <text x="54" y="476" font-family="Arial, sans-serif" font-weight="600" font-size="23" letter-spacing="4" fill="#ffffff">CARLOS ZAPATA E HIJOS</text>
-  <text x="54" y="557" font-family="Arial, sans-serif" font-size="22" fill="#bbbbbb">Villa Constitución y alrededores</text>
+  <text x="54" y="557" font-family="Arial, sans-serif" font-size="22" fill="#bbbbbb">Villa Constitución y localidades vecinas</text>
   <path d="M1110 510v56h-56" fill="none" stroke="#f5c518" stroke-width="6"/>
 </svg>
