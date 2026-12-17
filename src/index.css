@@ -400,16 +400,8 @@ section[id] { position: relative; scroll-margin-top: 86px; }
 
 /* Services */
 .services { position: relative; isolation: isolate; overflow: hidden; background: #111111; color: var(--cream); }
-.services::before, .services::after { content: ""; position: absolute; z-index: 0; inset: -38px 0; pointer-events: none; }
-.services::before {
-  background-image:
-    linear-gradient(110deg, rgba(0, 0, 0, .9) 0%, rgba(14, 14, 14, .76) 52%, rgba(0, 0, 0, .88) 100%),
-    url("/images/cement-brick-texture.svg");
-  background-repeat: no-repeat, repeat;
-  background-size: cover, 600px 300px;
-  background-position: center, center;
-}
-.services::after { background: radial-gradient(ellipse at 18% 8%, rgba(224, 227, 222, .1), transparent 42%), linear-gradient(180deg, rgba(255, 255, 255, .025), transparent 24%, rgba(0, 0, 0, .16)); }
+.services__backdrop { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; background: #111; }
+.services__shade { position: absolute; }
 .services > .page-container { position: relative; z-index: 1; }
 .services .section-kicker { color: #cccccc; }
 .services .section-kicker__line { background: rgba(233, 235, 231, .36); }

@@ -367,6 +367,38 @@ function About() {
 function Services() {
   return (
     <section className="services section-space" id="servicios" aria-labelledby="services-title">
+      <div className="services__backdrop" aria-hidden="true">
+        <div className="hero__architecture">
+          <span className="hero__architecture-outline" />
+          <span className="hero__architecture-beam hero__architecture-beam--one" />
+          <span className="hero__architecture-beam hero__architecture-beam--two" />
+          <span className="hero__architecture-beam hero__architecture-beam--three" />
+          <span className="hero__architecture-column hero__architecture-column--one" />
+          <span className="hero__architecture-column hero__architecture-column--two" />
+          <span className="hero__architecture-column hero__architecture-column--three" />
+          <span className="hero__architecture-diagonal" />
+        </div>
+        <div className="hero__shade services__shade" />
+        <div className="hero__particles">
+          {dustParticleMotion.slice(0, 18).map(([left, top, driftX, driftY, duration, delay, size], index) => (
+            <span
+              className="hero__particle"
+              key={index}
+              style={{
+                left: `${left}%`,
+                top: `${top}%`,
+                width: `${Math.max(size * 1.75, 2.5)}px`,
+                height: `${Math.max(size * 1.75, 2.5)}px`,
+                "--drift-x": `${driftX}px`,
+                "--drift-y": `${driftY}px`,
+                "--duration": `${duration}s`,
+                "--delay": `${delay}s`,
+                "--twinkle-delay": `${delay / 2}s`,
+              } as CSSProperties}
+            />
+          ))}
+        </div>
+      </div>
       <span className="section-divider" aria-hidden="true" />
       <div className="page-container">
         <div className="section-heading" data-reveal>
