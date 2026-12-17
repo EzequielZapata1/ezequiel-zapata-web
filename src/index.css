@@ -590,6 +590,7 @@ section[id] { position: relative; scroll-margin-top: 86px; }
   .page-container { width: calc(100% - 40px); }
   .section-space { padding-block: 82px; }
   .about.section-space { padding-block: 32px; }
+  .about .section-kicker { margin-bottom: 10px; }
   section[id] { scroll-margin-top: 72px; }
   .section-kicker { gap: 11px; margin-bottom: 26px; font-size: 9px; }
   .section-kicker__line { width: 28px; }
@@ -623,16 +624,17 @@ section[id] { position: relative; scroll-margin-top: 86px; }
   .hero__actions .button--outline-light { color: #fff; }
   .hero__location { margin-top: 45px; padding-top: 16px; font-size: 11px; }
   .button { min-height: 56px; padding: 16px 19px; font-size: 10px; }
-  .about__grid { gap: 7px; }
+  .about__grid { gap: 0; }
+  .about__content { padding-block: 0; }
   .about__content .section-title { font-size: clamp(3.75rem, 12.6vw, 5.5rem); }
   .service-grid { grid-template-columns: 1fr; gap: 10px; }
   .service-card { min-height: 0; padding: 25px 22px; }
   .service-card__top { margin-bottom: 20px; }
   .service-card h3 { font-size: clamp(2.1rem, 9vw, 3rem); }
   .service-card__description { margin: 13px 0 19px; }
-  .about__copy { margin-top: 10px; }
-  .about__copy .about__lead { font-size: 18px; }
-  .about__copy p { margin-bottom: 15px; font-size: 13px; line-height: 1.72; }
+  .about__copy { margin-top: 8px; }
+  .about__copy .about__lead { margin-bottom: 10px; font-size: 18px; line-height: 1.4; }
+  .about__copy p { margin-bottom: 7px; font-size: 13px; line-height: 1.52; }
   .about__visual { aspect-ratio: 1.85; }
   .about__graphic-letter { font-size: 50vw; }
   .portfolio__filters { flex-wrap: nowrap; gap: 24px; overflow-x: auto; margin-bottom: 25px; scrollbar-width: none; }
