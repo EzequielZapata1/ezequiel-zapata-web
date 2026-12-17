@@ -635,9 +635,15 @@ function Contact() {
             </WhatsAppLink>
           </div>
           <p>Contactanos para conversar sobre tu próximo trabajo y solicitar un presupuesto.</p>
-          <WhatsAppLink className="button button--accent">
-            Contactar por WhatsApp <ArrowUpRight size={20} strokeWidth={1.8} />
-          </WhatsAppLink>
+          <div className="contact__cta-row">
+            <div className="contact__cta-callout" aria-hidden="true">
+              <span>APRETÁ ACÁ</span>
+              <ArrowRight size={20} strokeWidth={2.2} />
+            </div>
+            <WhatsAppLink className="button button--accent">
+              Contactar por WhatsApp <ArrowUpRight size={20} strokeWidth={1.8} />
+            </WhatsAppLink>
+          </div>
         </div>
       </div>
     </section>
