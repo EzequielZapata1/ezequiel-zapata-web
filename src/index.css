@@ -632,8 +632,8 @@ section[id] { position: relative; scroll-margin-top: 86px; }
   .hero__eyebrow { gap: 9px; margin-bottom: 29px; font-size: 8px; letter-spacing: .13em; white-space: nowrap; }
   .hero__eyebrow > span { width: 22px; }
   .hero__brandmark { position: relative; top: auto; right: auto; width: min(100%, 450px); margin: 0 0 28px auto; }
-  .hero__brandmark-orbit { width: min(104%, 220px); }
-  .hero__brandmark-orbit--outer { width: min(126%, 265px); }
+  .hero__brandmark-orbit { width: min(70%, 132px); }
+  .hero__brandmark-orbit--outer { display: none; }
   .hero__statement { margin-top: 0; }
   .hero__statement h1 { max-width: 460px; font-size: clamp(2rem, 7.4vw, 2.8rem); letter-spacing: -.045em; line-height: 1.09; }
   .hero__statement p { margin-top: 15px; font-size: 13px; line-height: 1.65; }
