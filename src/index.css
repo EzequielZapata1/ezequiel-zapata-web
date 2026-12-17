@@ -493,7 +493,8 @@ section[id] { position: relative; scroll-margin-top: 86px; }
 
 .footer { padding: 95px 0 27px; background: var(--ink-deep); color: var(--cream); }
 .footer__main { display: flex; justify-content: space-between; gap: 70px; padding-bottom: 90px; }
-.footer__name { display: inline-block; font-family: var(--display); font-size: clamp(5rem, 7.2vw, 7.8rem); font-weight: 600; letter-spacing: -.02em; line-height: .78; text-transform: uppercase; }
+.footer__name { display: block; width: min(100%, 430px); }
+.footer__logo { width: 100%; height: auto; object-fit: contain; }
 .footer__name span { color: var(--accent); }
 .footer__identity p { margin: 30px 0 0; color: #cccccc; font-size: 12px; }
 .footer__information { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; padding-top: 10px; }

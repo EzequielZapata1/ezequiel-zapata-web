@@ -25,8 +25,8 @@ import {
 const navigation = [
   { label: "Inicio", href: "#inicio" },
   { label: "Quiénes somos", href: "#sobre-mi" },
-  { label: "Servicios", href: "#servicios" },
   { label: "Trabajos", href: "#trabajos" },
+  { label: "Servicios", href: "#servicios" },
   { label: "Contacto", href: "#contacto" },
 ];
 
@@ -403,7 +403,7 @@ function Services() {
       <div className="page-container">
         <div className="section-heading" data-reveal>
           <div>
-            <SectionKicker number="02">Servicios</SectionKicker>
+            <SectionKicker number="03">Servicios</SectionKicker>
             <h2 className="section-title" id="services-title">Trabajos que podés contratar<span className="accent-dot">.</span></h2>
           </div>
         </div>
@@ -547,7 +547,7 @@ function Portfolio() {
       <div className="page-container">
         <div className="section-heading section-heading--light" data-reveal>
           <div>
-            <SectionKicker number="03" light>Trabajos realizados</SectionKicker>
+            <SectionKicker number="02" light>Trabajos realizados</SectionKicker>
             <h2 className="section-title" id="portfolio-title">Trabajos realizados<span className="accent-dot">.</span></h2>
           </div>
           <p>{category ? `Trabajos de ${category.toLocaleLowerCase("es-AR")}.` : "Conocé algunos de los proyectos que realizamos."}</p>
@@ -650,7 +650,9 @@ function Footer() {
       <div className="page-container">
         <div className="footer__main">
           <div className="footer__identity">
-            <a href="#inicio" className="footer__name">ZETTA<br />OBRAS<span>.</span></a>
+            <a href="#inicio" className="footer__name" aria-label="Zetta Obras, volver al inicio">
+              <img className="footer__logo" src="/images/zetta-obras-footer.png" alt="Zetta Obras" />
+            </a>
             <p>Carlos Zapata e hijos · Construcción · Albañilería</p>
           </div>
           <div className="footer__information">
@@ -731,8 +733,8 @@ export default function App() {
       <main id="contenido">
         <Hero />
         <About />
-        <Services />
         <Portfolio />
+        <Services />
         <Contact />
       </main>
       <Footer />
