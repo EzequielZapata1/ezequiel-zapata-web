@@ -661,7 +661,7 @@ function Footer() {
           </div>
         </div>
         <div className="footer__bottom">
-          <p>Más de 15 años de trabajo en Villa Constitución y alrededores.</p>
+          <p>Más de 15 años de trabajo.<br />Villa Constitución y alrededores.</p>
           <a href="#inicio">Volver arriba <ArrowUpRight size={16} strokeWidth={1.8} /></a>
         </div>
       </div>
