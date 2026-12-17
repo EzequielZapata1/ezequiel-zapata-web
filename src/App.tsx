@@ -89,7 +89,7 @@ function WhatsAppLink({ children, className, ariaLabel }: WhatsAppLinkProps) {
 function IntroLoader() {
   return (
     <div className="intro-loader" role="status" aria-label="Cargando Zetta Obras">
-      <span className="intro-loader__name">ZETTA OBRAS</span>
+      <img className="intro-loader__logo" src="/images/zetta-obras-loader.png" alt="Zetta Obras" />
       <svg className="intro-loader__machine" viewBox="0 0 240 180" aria-hidden="true">
         <circle className="intro-loader__ring intro-loader__ring--outer" cx="120" cy="90" r="60" />
         <circle className="intro-loader__ring intro-loader__ring--inner" cx="120" cy="90" r="45" />
