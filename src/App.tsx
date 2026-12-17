@@ -331,6 +331,7 @@ function Hero() {
 function About() {
   return (
     <section className="about section-space brick-surface" id="sobre-mi" aria-labelledby="about-title">
+      <span className="section-divider" aria-hidden="true" />
       <div className="page-container about__grid">
         <div className="about__visual" data-reveal>
           {siteMedia.about ? (
@@ -366,6 +367,7 @@ function About() {
 function Services() {
   return (
     <section className="services section-space" id="servicios" aria-labelledby="services-title">
+      <span className="section-divider" aria-hidden="true" />
       <div className="page-container">
         <div className="section-heading" data-reveal>
           <div>
@@ -509,6 +511,7 @@ function Portfolio() {
 
   return (
     <section ref={sectionRef} className="portfolio section-space brick-surface" id="trabajos" aria-labelledby="portfolio-title">
+      <span className="section-divider" aria-hidden="true" />
       <div className="page-container">
         <div className="section-heading section-heading--light" data-reveal>
           <div>
@@ -580,6 +583,7 @@ function Portfolio() {
 function Contact() {
   return (
     <section className="contact section-space brick-surface" id="contacto" aria-labelledby="contact-title">
+      <span className="section-divider" aria-hidden="true" />
       <div className="page-container contact__grid">
         <div data-reveal>
           <SectionKicker number="04">Contacto</SectionKicker>
