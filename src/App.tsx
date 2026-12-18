@@ -300,7 +300,7 @@ function Hero() {
       <div className="hero__inner page-container">
         <div className="hero__content">
           <p className="hero__eyebrow hero-enter hero-enter--one">
-            <span aria-hidden="true" /> CONSTRUCCIÓN · ALBAÑILERÍA · REFACCIONES
+            <span aria-hidden="true" /> CONSTRUCCIÓN EN SECO · ALBAÑILERÍA · REFACCIONES
           </p>
           <div className="hero__brandmark hero-enter hero-enter--two">
             <span className="hero__brandmark-orbit" aria-hidden="true" />
@@ -621,7 +621,7 @@ function Footer() {
             <a href="#inicio" className="footer__name" aria-label="Zetta Obras, volver al inicio">
               <img className="footer__logo" src="/images/zetta-obras-footer.png" alt="Zetta Obras" />
             </a>
-            <p>Carlos Zapata e hijos · Construcción · Albañilería</p>
+            <p>Carlos Zapata e hijos · Construcción en seco · Albañilería · Refacciones</p>
           </div>
           <div className="footer__information">
             <div><span>ZONA DE TRABAJO</span><p>Villa Constitución<br />y localidades vecinas.</p></div>
