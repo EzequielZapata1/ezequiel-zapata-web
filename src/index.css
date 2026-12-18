@@ -266,7 +266,7 @@ section[id] { position: relative; scroll-margin-top: 86px; }
 .desktop-nav { display: flex; align-items: center; gap: clamp(18px, 2.1vw, 35px); margin-left: auto; }
 .desktop-nav a { position: relative; padding: 12px 0; font-size: 12px; font-weight: 500; transition: color .2s ease; white-space: nowrap; }
 .desktop-nav a::after { content: ""; position: absolute; right: 0; bottom: 6px; left: 0; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
-.desktop-nav a:hover { color: #111; }
+.desktop-nav a:hover { color: var(--accent); }
 .desktop-nav a:hover::after { transform: scaleX(1); }
 
 .header-contact {
